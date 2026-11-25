@@ -177,3 +177,16 @@ Vendedor* menu_opcoes(Vendedor *v){
      
 
 }
+
+/* printf("-------------------------------------------------------\n");
+            printf("| O que deseja fazer?                                 |\n");
+            printf("-------------------------------------------------------\n");
+            printf("| Opção (1): Cadastrar médico.                        |\n");             
+            printf("| Opção (2): Listar médicos.                          |\n");  
+            printf("| Opção (3): Buscar médico.                           |\n");              
+            printf("| Opção (4): Alterar médico.                          |\n");
+            printf("| Opção (5): Excluir médico.                          |\n");
+            printf("| Opção (6): Relatórios.                              |\n");
+            printf("| Opção (0): Sair.                                    |\n");                 
+            printf("-------------------------------------------------------\n");  
+} */
