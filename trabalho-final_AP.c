@@ -31,13 +31,48 @@ int crmExiste(int crm){ //funcao verifica se o crm ja existe
     return 0;
 }
 
+int validarData(int dia, int mes, int ano) {
+    if (ano < 1900 || ano > 2026) {
+        printf("Ano inválido. O ano deve estar entre 1900 e 2026.\n");
+        return 0;
+    }
+
+    if (mes < 1 || mes > 12) {
+        printf("Mês inválido. O mês deve estar entre 1 e 12.\n");
+        return 0;
+    }
+
+    if (dia < 1 || dia > 31) {
+        printf("Dia inválido. O dia deve estar entre 1 e 31.\n");
+        return 0;
+    }
+
+    // Verifica meses com menos de 31 dias
+    if ((mes == 4 || mes == 6 || mes == 9 || mes == 11) && dia > 30) {
+        printf("Dia inválido para o mês informado.\n");
+        return 0;
+    }
+
+    // Verifica fevereiro
+    if (mes == 2) {
+        int bissexto = (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
+        if ((bissexto && dia > 29) || (!bissexto && dia > 28)) {
+            printf("Dia inválido para fevereiro no ano informado.\n");
+            return 0;
+        }
+    }
+    return 1;
+}
+
 //Opcao 01
 void cadastroMedico(Medico *medico){
+
+    int dia, mes, ano;
 
     printf("Digite o CRM do médico: ");
     scanf("%d", &medico->crm);
 
-    if(crm_existe(medico->crm)) {
+    if(crmExiste(medico->crm)) {
         printf("\nEsse CRM j est cadastrado!\n");
         return;
     }
@@ -45,8 +80,18 @@ void cadastroMedico(Medico *medico){
     printf("Nome: ");
     scanf(" %[^\n]", medico->nome);
 
-    printf("Data de nascimento: ");
-    scanf(" %11s", medico->data_nascimento);
+    do {
+    printf("-Data de nascimento- \n");
+    printf("Dia: ");
+    scanf("%d",&dia);
+    printf("Mês: ");
+    scanf("%d", &mes);
+    printf("Ano: ");
+    scanf("%d", &ano);
+
+    } while(!validarData(dia, mes, ano));
+
+    sprintf(medico->data_nascimento, "%02d/%02d/%04d", dia, mes, ano);
 
     printf("Especialidade: ");
     scanf(" %[^\n]", medico->especialidade);
