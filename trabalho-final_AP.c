@@ -10,7 +10,7 @@ typedef struct{
     char telefone[30];
 }Medico;
 
-int crm_existe(int crm){ //funcao verifica se o crm ja existe
+int crmExiste(int crm){ //funcao verifica se o crm ja existe
     
     FILE *arquivo = fopen("arquivo.bin", "rb");
     if(arquivo == NULL){
@@ -34,7 +34,7 @@ void cadastroMedico(Medico *medico){
     printf("Digite o CRM do médico: ");
     scanf("%d", &medico->crm);
 
-    if(crm_existe(medico->crm)) {
+    if(crmExiste(medico->crm)) {
         printf("\nEsse CRM já está cadastrado!\n");
         return;
     }
@@ -66,6 +66,29 @@ void cadastroMedico(Medico *medico){
     printf("\nMédico cadastrado com sucesso! \n");
 }
 
+void listarMedico(){
+
+    FILE *arquivo = fopen("arquivo.bin","rb");
+    if(arquivo == NULL){
+        printf("Arquivo nao encontrado ou nao pode ser aberto.\n");
+        return;
+    }
+
+    Medico m;
+    int total = 0;
+
+    while(fread(&m, sizeof(Medico), 1, arquivo) == 1){
+        printf("\nNome: %s \n CRM: %d \n Data de nascimento: %s \n Especialidade: %s \n Telefone: %s \n\n",
+            m.nome,m.crm,m.data_nascimento,m.especialidade,m.telefone);
+            total++;
+    }
+    fclose(arquivo);
+
+    if(total == 0){
+        printf("Nenhum medico cadastrado.\n");
+    }
+}
+
 void menuPrincipal() {
 
     int op;
@@ -92,7 +115,8 @@ void menuPrincipal() {
                 cadastroMedico(&medico);
                 break;
             case 2:
-                
+                listarMedico();
+                break;
             case 3:
                 
             case 4:
