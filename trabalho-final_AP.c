@@ -69,6 +69,7 @@ void cadastroMedico(Medico *medico){
     printf("\nMédico cadastrado com sucesso! \n");
 }
 
+//opcao 02
 void listarMedico(){
 
     FILE *arquivo = fopen("arquivo.bin","rb");
@@ -92,8 +93,6 @@ void listarMedico(){
     }
 }
 
-// Opcao 02 -> Manu está fazendo.
-
 // Opcao 03
 void buscarMedico(int crm) {
     FILE *arquivo = fopen("arquivo.bin", "rb");
@@ -115,8 +114,6 @@ void buscarMedico(int crm) {
             return;
         }
     }
-
-    
 
     fclose(arquivo);
     printf("\nMédico não encontrado.\n");
@@ -148,7 +145,8 @@ void menuPrincipal() {
                 cadastroMedico(&medico);
                 break;
             case 2:
-                
+                listarMedico();
+                break;
             case 3:
             {
                 int crmBusca;
