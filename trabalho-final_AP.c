@@ -383,6 +383,7 @@ void menuPrincipal() {
 // FUNCAO PRINCIPAL MAIN
 int main(){
 
+
     menuPrincipal();
     
     return 0;
