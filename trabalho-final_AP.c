@@ -136,7 +136,7 @@ void listarMedico(){
     }
 }
 
-// Opcao 03
+// Opcao 03 - Teste
 void buscarMedico(int crm) {
     FILE *arquivo = fopen("arquivo.bin", "rb");
     if (arquivo == NULL) {
