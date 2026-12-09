@@ -1,9 +1,8 @@
-//Bibliotecas principais
 #include <stdio.h>
 #include <stdlib.h>
 #include <locale.h>
+#include <string.h>
 
-//Estrutura principal do programa
 typedef struct{
     int crm;
     char nome[200];
@@ -33,23 +32,23 @@ int crmExiste(int crm){ //funcao verifica se o crm ja existe
 
 int validarData(int dia, int mes, int ano) {
     if (ano < 1900 || ano > 2026) {
-        printf("Ano inv�lido. O ano deve estar entre 1900 e 2026.\n");
+        printf("Ano inválido. O ano deve estar entre 1900 e 2026.\n");
         return 0;
     }
 
     if (mes < 1 || mes > 12) {
-        printf("M�s inv�lido. O m�s deve estar entre 1 e 12.\n");
+        printf("Mês inválido. O mês deve estar entre 1 e 12.\n");
         return 0;
     }
 
     if (dia < 1 || dia > 31) {
-        printf("Dia inv�lido. O dia deve estar entre 1 e 31.\n");
+        printf("Dia inválido. O dia deve estar entre 1 e 31.\n");
         return 0;
     }
 
     // Verifica meses com menos de 31 dias
     if ((mes == 4 || mes == 6 || mes == 9 || mes == 11) && dia > 30) {
-        printf("Dia inv�lido para o m�s informado.\n");
+        printf("Dia inválido para o mês informado.\n");
         return 0;
     }
 
@@ -57,23 +56,23 @@ int validarData(int dia, int mes, int ano) {
     if (mes == 2) {
         int bissexto = (ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0);
         if ((bissexto && dia > 29) || (!bissexto && dia > 28)) {
-            printf("Dia inv�lido para fevereiro no ano informado.\n");
+            printf("Dia inválido para fevereiro no ano informado.\n");
             return 0;
         }
     }
     return 1;
 }
 
-//Opcao 01
+//Opcão 01
 void cadastroMedico(Medico *medico){
 
     int dia, mes, ano;
 
-    printf("Digite o CRM do m�dico: ");
+    printf("Digite o CRM do mdico: ");
     scanf("%d", &medico->crm);
 
     if(crmExiste(medico->crm)) {
-        printf("\nEsse CRM j� est� cadastrado!\n");
+        printf("\nEsse CRM já está cadastrado!\n");
         return;
     }
 
@@ -84,7 +83,7 @@ void cadastroMedico(Medico *medico){
     printf("-Data de nascimento- \n");
     printf("Dia: ");
     scanf("%d",&dia);
-    printf("M�s: ");
+    printf("Mês: ");
     scanf("%d", &mes);
     printf("Ano: ");
     scanf("%d", &ano);
@@ -103,7 +102,7 @@ void cadastroMedico(Medico *medico){
     if(arquivo!=NULL){
         printf("\nArquivo aberto com sucesso!\n");
     } else {
-        printf("\nErro: O arquivo n�o foi aberto.\n");
+        printf("\nErro: O arquivo não foi aberto.\n");
         system("pause");
         exit (0);
     }
@@ -111,10 +110,10 @@ void cadastroMedico(Medico *medico){
     fwrite(medico, sizeof(Medico), 1, arquivo);
     fclose(arquivo);
 
-    printf("\nM�dico cadastrado com sucesso! \n");
+    printf("\nMédico cadastrado com sucesso! \n");
 }
 
-//opcao 02
+//Opção 02
 void listarMedico(){
 
     FILE *arquivo = fopen("arquivo.bin","rb");
@@ -138,18 +137,18 @@ void listarMedico(){
     }
 }
 
-// Opcao 03
+// Opção 03
 void buscarMedico(int crm) {
     FILE *arquivo = fopen("arquivo.bin", "rb");
     if (arquivo == NULL) {
-        printf("\nNenhum m�dico cadastrado ou erro ao abrir o arquivo.\n");
+        printf("\nNenhum médico cadastrado ou erro ao abrir o arquivo.\n");
         return;
     }
 
     Medico m;
     while (fread(&m, sizeof(Medico), 1, arquivo) == 1) {
         if (m.crm == crm) {
-            printf("\n=== M�dico encontrado ===\n");
+            printf("\n=== Médico encontrado ===\n");
             printf("CRM: %d\n", m.crm);
             printf("Nome: %s\n", m.nome);
             printf("Data de nascimento: %s\n", m.data_nascimento);
@@ -161,20 +160,21 @@ void buscarMedico(int crm) {
     }
 
     fclose(arquivo);
-    printf("\nM�dico n�o encontrado.\n");
+    printf("\nMédico não encontrado.\n");
 }
 
+// Opção 04
 void alterarRegistroMedico(int crm){
     FILE *arquivo = fopen("arquivo.bin", "r+b");
     if (arquivo == NULL) {
-        printf("\nNenhum m�dico cadastrado ou erro ao abrir o arquivo.\n");
+        printf("\nNenhum médico cadastrado ou erro ao abrir o arquivo.\n");
         return;
     }
 
     Medico m;
     while (fread(&m, sizeof(Medico), 1, arquivo) == 1) {
         if (m.crm == crm) {
-            printf("\n=== M�dico encontrado ===\n");
+            printf("\n=== Médico encontrado ===\n");
             printf("CRM: %d\n", m.crm);
             printf("Nome: %s\n", m.nome);
             printf("Data de nascimento: %s\n", m.data_nascimento);
@@ -182,7 +182,7 @@ void alterarRegistroMedico(int crm){
             printf("Telefone: %s\n", m.telefone);
 
             // Solicitar novos dados
-            printf("\nDigite os novos dados do m�dico:\n");
+            printf("\nDigite os novos dados do médico:\n");
             printf("Nome: ");
             scanf(" %[^\n]", m.nome);
             printf("Data de nascimento: ");
@@ -197,13 +197,132 @@ void alterarRegistroMedico(int crm){
             fwrite(&m, sizeof(Medico), 1, arquivo);
             fclose(arquivo);
 
-            printf("\nRegistro do m�dico alterado com sucesso!\n");
+            printf("\nRegistro do médico alterado com sucesso!\n");
             return;
         }
     }
 
     fclose(arquivo);
     printf("\nMédico não encontrado.\n");
+}
+
+int compararMedicosPorNome(const void *a, const void *b) {
+    const Medico *medicoA = a;
+    const Medico *medicoB = b;
+    int comparacao = strcoll(medicoA->nome, medicoB->nome);
+
+    if (comparacao != 0) {
+        return comparacao;
+    }
+    return (medicoA->crm > medicoB->crm) - (medicoA->crm < medicoB->crm);
+}
+
+void imprimirRelatorioMedico(const Medico *medico) {
+    printf("\nNome: %s\nCRM: %d\nData de nascimento: %s\nEspecialidade: %s\nTelefone: %s\n",
+        medico->nome, medico->crm, medico->data_nascimento,
+        medico->especialidade, medico->telefone);
+}
+
+void gerarRelatorioMedicos(int filtro, const char *especialidade, int anoNascimento) {
+    FILE *arquivo = fopen("arquivo.bin", "rb");
+    if (arquivo == NULL) {
+        printf("\nArquivo não encontrado ou não pode ser aberto.\n");
+        return;
+    }
+
+    Medico *medicos = NULL;
+    size_t total = 0;
+    size_t capacidade = 0;
+    Medico medico;
+
+    while (fread(&medico, sizeof(Medico), 1, arquivo) == 1) {
+        int incluir = filtro == 0;
+
+        if (filtro == 1) {
+            incluir = strcmp(medico.especialidade, especialidade) == 0;
+        } else if (filtro == 2) {
+            int ano;
+            incluir = sscanf(medico.data_nascimento, "%*2d/%*2d/%4d", &ano) == 1
+                && ano == anoNascimento;
+        }
+
+        if (!incluir) {
+            continue;
+        }
+
+        if (total == capacidade) {
+            size_t novaCapacidade = capacidade == 0 ? 8 : capacidade * 2;
+            Medico *novoVetor = realloc(medicos, novaCapacidade * sizeof(Medico));
+            if (novoVetor == NULL) {
+                printf("\nErro: não foi possível alocar memória para o relatório.\n");
+                free(medicos);
+                fclose(arquivo);
+                return;
+            }
+            medicos = novoVetor;
+            capacidade = novaCapacidade;
+        }
+
+        medicos[total++] = medico;
+    }
+
+    if (ferror(arquivo)) {
+        printf("\nErro ao ler os dados dos médicos.\n");
+        free(medicos);
+        fclose(arquivo);
+        return;
+    }
+    fclose(arquivo);
+
+    if (total == 0) {
+        printf("\nNenhum médico encontrado para este relatório.\n");
+        free(medicos);
+        return;
+    }
+
+    qsort(medicos, total, sizeof(Medico), compararMedicosPorNome);
+    printf("\n=== Relatório de médicos ===\n");
+    for (size_t i = 0; i < total; i++) {
+        imprimirRelatorioMedico(&medicos[i]);
+    }
+    free(medicos);
+}
+
+void menuRelatorios(void) {
+    int opcao;
+
+    do {
+        printf("\n=== Relatórios ===\n");
+        printf("[1] Todos os médicos (ordem alfabética)\n");
+        printf("[2] Médicos por especialidade\n");
+        printf("[3] Médicos por ano de nascimento\n");
+        printf("[0] Voltar ao menu principal\n-> ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+            case 1:
+                gerarRelatorioMedicos(0, NULL, 0);
+                break;
+            case 2: {
+                char especialidade[200];
+                printf("Digite a especialidade: ");
+                scanf(" %199[^\n]", especialidade);
+                gerarRelatorioMedicos(1, especialidade, 0);
+                break;
+            }
+            case 3: {
+                int anoNascimento;
+                printf("Digite o ano de nascimento: ");
+                scanf("%d", &anoNascimento);
+                gerarRelatorioMedicos(2, NULL, anoNascimento);
+                break;
+            }
+            case 0:
+                break;
+            default:
+                printf("\nOpção inválida.\n");
+        }
+    } while (opcao != 0);
 }
 
 
@@ -252,8 +371,8 @@ void menuPrincipal() {
                 break;
             }
             case 5:
-                //Funcao da opcao 05
-                break; 
+                menuRelatorios();
+                break;
             case 0:
                 break;
         }
