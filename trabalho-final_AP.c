@@ -1,7 +1,9 @@
+//Bibliotecas principais
 #include <stdio.h>
 #include <stdlib.h>
 #include <locale.h>
 
+//Estrutura principal do programa
 typedef struct{
     int crm;
     char nome[200];
@@ -29,13 +31,14 @@ int crmExiste(int crm){ //funcao verifica se o crm ja existe
     return 0;
 }
 
+//Opcao 01
 void cadastroMedico(Medico *medico){
 
     printf("Digite o CRM do médico: ");
     scanf("%d", &medico->crm);
 
-    if(crmExiste(medico->crm)) {
-        printf("\nEsse CRM já está cadastrado!\n");
+    if(crm_existe(medico->crm)) {
+        printf("\nEsse CRM j est cadastrado!\n");
         return;
     }
 
@@ -89,6 +92,37 @@ void listarMedico(){
     }
 }
 
+// Opcao 02 -> Manu está fazendo.
+
+// Opcao 03
+void buscarMedico(int crm) {
+    FILE *arquivo = fopen("arquivo.bin", "rb");
+    if (arquivo == NULL) {
+        printf("\nNenhum médico cadastrado ou erro ao abrir o arquivo.\n");
+        return;
+    }
+
+    Medico m;
+    while (fread(&m, sizeof(Medico), 1, arquivo) == 1) {
+        if (m.crm == crm) {
+            printf("\n=== Médico encontrado ===\n");
+            printf("CRM: %d\n", m.crm);
+            printf("Nome: %s\n", m.nome);
+            printf("Data de nascimento: %s\n", m.data_nascimento);
+            printf("Especialidade: %s\n", m.especialidade);
+            printf("Telefone: %s\n", m.telefone);
+            fclose(arquivo);
+            return;
+        }
+    }
+
+    
+
+    fclose(arquivo);
+    printf("\nMédico não encontrado.\n");
+}
+
+//Funcao principal do programa
 void menuPrincipal() {
 
     int op;
@@ -100,14 +134,13 @@ void menuPrincipal() {
         printf("-> Equipe: Eris, Abner e Emanuele.\n");
         printf("===========================================\n\n");
 
-        printf("Escolha uma opção: ");
-        printf("\n[1] Cadastrar médico");
-        printf("\n[2] Listar médicos");
-        printf("\n[3] Buscar médico");
-        printf("\n[4] Alterar médico");
-        printf("\n[5] Excluir médico");
-        printf("\n[6] Relatórios");
-        printf("\n[0] Sair\n-> ");
+        printf("Escolha uma opçãoo: ");
+        printf("\n[1] Cadastrar médico"); //Manu
+        printf("\n[2] Listar médicos"); //Manu
+        printf("\n[3] Buscar médico"); //Eris
+        printf("\n[4] Alterar registro de médico"); //Eris
+        printf("\n[5] Relatórios"); //Eris
+        printf("\n[0] Sair\n-> "); 
         scanf("%d", &op);
 
         switch(op){
@@ -115,16 +148,21 @@ void menuPrincipal() {
                 cadastroMedico(&medico);
                 break;
             case 2:
-                listarMedico();
-                break;
+                
             case 3:
-                
+            {
+                int crmBusca;
+                printf("\nDigite o CRM do médico: ");
+                scanf("%d", &crmBusca);
+                buscarMedico(crmBusca);
+                break;
+            }
             case 4:
-                
+                //Funcao da opcao 04
+                break;
             case 5:
-                
-            case 6:
-                
+                //Funcao da opcao 05
+                break; 
             case 0:
                 break;
         }
@@ -133,7 +171,7 @@ void menuPrincipal() {
 
 }
 
-
+// FUNCAO PRINCIPAL MAIN
 int main(){
     setlocale(LC_ALL, "Portuguese_Brazil");
 
